@@ -1,3 +1,3 @@
-# Army Fitness preview (checking only)
+# Army Fitness preview v5 design redo (checking only)
 
-Noindex, robots-blocked, placeholders remain. Not launched.
+Noindex, robots-blocked, empty sitemap, placeholders remain. Not launched.
