@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Army Fitness Test Score Calculator (AFT Points)</title>
+<meta name="description" content="Unofficial Army Fitness Test score calculator. Check your AFT total against the general 300 or combat 350 standard and the 60-point event floor.">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AFT Score Calculator">
+<meta property="og:title" content="Army Fitness Test Score Calculator">
+<meta property="og:description" content="Unofficial Army Fitness Test score calculator. Check your AFT total against the general 300 or combat 350 standard and the 60-point event floor.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unofficial AFT score calculator: 60 points per event, 300 general or 350 combat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Army Fitness Test Score Calculator">
+<meta name="twitter:description" content="Unofficial Army Fitness Test score calculator. Check your AFT total against the general 300 or combat 350 standard and the 60-point event floor.">
+<meta name="twitter:image" content="https://example.com/assets/og.png">
+<meta name="theme-color" content="#12212f">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/v/site.612ffcd3.css">
+<script src="/assets/v/data.04d10148.js" defer></script>
+<script src="/assets/v/engine.d779f748.js" defer></script>
+<script src="/assets/v/home.71cca55f.js" defer></script>
+<noscript><link rel="stylesheet" href="/assets/v/noscript.0ec4ee48.css"></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://example.com/#website", "name": "AFT Score Calculator", "url": "https://example.com/", "inLanguage": "en-US"}, {"@type": "WebApplication", "name": "Army Fitness Test Score Calculator", "url": "https://example.com/", "description": "Unofficial Army Fitness Test score calculator. Check your AFT total against the general 300 or combat 350 standard and the 60-point event floor.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "[PEN NAME]", "description": "Pen name", "url": "https://example.com/about/"}}]}</script>
+<meta name="robots" content="noindex,nofollow,noarchive"></head>
+<body class="has-bar">
+<a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M7 17l6 6 12-14" fill="none" stroke="#12212f" stroke-width="4"/></svg><span>AFT Score Calculator</span><small>Unofficial</small></a><details class="menu"><summary>Menu</summary><nav class="nav" aria-label="Menu"><ul><li><a href="/" aria-current="page">Calculator</a></li><li><a href="/aft-score-chart/">Score chart</a></li><li><a href="/aft-standards/">Standards</a></li><li><a href="/aft-combat-standard/">Combat MOS</a></li><li><a href="/aft-promotion-points-calculator/">Promotion</a></li><li><a href="/aft-profile-alternate-events/">Profile</a></li><li><a href="/aft-test-rules/">Test rules</a></li></ul></nav></details><nav class="nav nav-wide" aria-label="Main"><ul><li><a href="/" aria-current="page">Calculator</a></li><li><a href="/aft-score-chart/">Score chart</a></li><li><a href="/aft-standards/">Standards</a></li><li><a href="/aft-combat-standard/">Combat MOS</a></li><li><a href="/aft-promotion-points-calculator/">Promotion</a></li><li><a href="/aft-profile-alternate-events/">Profile</a></li><li><a href="/aft-test-rules/">Test rules</a></li></ul></nav></div></header>
+<main id="main">
+<h1>Army Fitness Test Score Calculator</h1>
+<p class="lead">This Army Fitness Test score calculator turns your five AFT event results into points, a total out of 500 and a pass or fail check.</p>
+<section id="calculator" aria-labelledby="calc-h">
+<h2 id="calc-h">Calculate your AFT score</h2>
+<p class="disclaimer"><strong>Unofficial estimate.</strong> Your official record and current Army directives govern.</p>
+<noscript><p class="warn">The calculator needs JavaScript. Use the <a rel="noopener noreferrer" href="https://www.army.mil/e2/downloads/rv7/aft/AFT_Scoring_Scales_250601.pdf">official scoring scales (PDF)</a>.</p></noscript>
+<p class="warn" id="datafail" hidden>The scoring data failed its check, so no points are shown. Use the <a rel="noopener noreferrer" href="https://www.army.mil/e2/downloads/rv7/aft/AFT_Scoring_Scales_250601.pdf">official scoring scales (PDF)</a>.</p>
+<div id="tool-body">
+<form id="form" novalidate autocomplete="off">
+<div class="try"><span>Or see it filled in:</span> <button type="button" class="linkbtn" id="load-sample">Load sample data</button></div>
+<p class="warn" id="sample-banner" hidden><strong>SAMPLE DATA, not your result.</strong> Copy, print, share and remember are off. <button type="button" class="btn" id="clear-sample">Clear sample</button></p>
+<p class="warn" id="shared" hidden>Filled in from a shared link. Check that these are your results. <button type="button" class="btn" id="clear-shared">Clear</button></p>
+<p class="warn" id="badlink" role="alert" hidden>That shared link could not be read, so nothing was filled in. Enter your results below.</p>
+<p class="warn" id="restored" hidden><span id="restored-text"></span> <button type="button" class="btn" id="clear-saved">Clear and forget</button></p>
+<fieldset><legend class="sr">About you</legend>
+<div class="who"><div class="field"><label for="age">Age on test day, years</label><input id="age" type="text" enterkeyhint="next" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="age-err age-hint" aria-invalid="false"><span class="hint" id="age-hint">17 to 99</span><div class="fb"><p class="echo" id="agegroup"></p><span class="err" id="age-err"></span></div></div><fieldset class="seg" id="sex"><legend>Sex</legend><div class="opts"><label><input type="radio" name="sex" value="M"><span>Male</span></label><label><input type="radio" name="sex" value="F"><span>Female</span></label></div><span class="hint">Sets the general standard column</span></fieldset></div>
+<fieldset class="seg" id="standard"><legend>Standard</legend><div class="opts"><label><input type="radio" name="standard" value="none" checked><span>Show both</span></label><label><input type="radio" name="standard" value="general"><span>General</span></label><label><input type="radio" name="standard" value="combat"><span>Combat</span></label></div><a class="tap small" href="#which-standard">Which standard applies to me?</a></fieldset>
+<div class="field"><label for="mos">MOS or AOC code (optional)</label><input id="mos" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="12" aria-describedby="mos-err mos-hint" aria-invalid="false"><span class="hint" id="mos-hint">For example 11B, 68W or 180A</span><span class="err" id="mos-err"></span></div><p class="echo" id="mos-msg"></p>
+<details id="profwrap"><summary>On a profile? Waived or alternate events</summary><fieldset class="seg" id="profile"><legend>Profile type</legend><div class="opts"><label><input type="radio" name="profile" value="none" checked><span>No profile</span></label><label><input type="radio" name="profile" value="perm"><span>Permanent</span></label><label><input type="radio" name="profile" value="temp"><span>Temporary</span></label></div></fieldset></details>
+</fieldset>
+<fieldset><legend>Your five events</legend>
+<section class="card" aria-label="Max Deadlift"><div class="field" id="statewrap-mdl" hidden><label for="state-mdl">Max Deadlift: event state</label><select id="state-mdl"><option value="perf">Performed</option><option value="waived">Waived on profile</option></select></div><div class="field"><label for="mdl">Max Deadlift (MDL), pounds</label><span class="hint" id="mdl-hint">lb, for example 200</span><input id="mdl" type="text" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="next" aria-describedby="mdl-err mdl-hint" aria-invalid="false"><div class="fb"><span class="echo" id="mdl-echo"></span><span class="err" id="mdl-err"></span></div></div><div class="out" id="out-mdl"></div></section>
+<section class="card" aria-label="Hand-release Push-up"><div class="field" id="statewrap-hrp" hidden><label for="state-hrp">Hand-release Push-up: event state</label><select id="state-hrp"><option value="perf">Performed</option><option value="waived">Waived on profile</option></select></div><div class="field"><label for="hrp">Hand-release Push-up (HRP), repetitions</label><span class="hint" id="hrp-hint">reps, for example 30</span><input id="hrp" type="text" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="next" aria-describedby="hrp-err hrp-hint" aria-invalid="false"><div class="fb"><span class="echo" id="hrp-echo"></span><span class="err" id="hrp-err"></span></div></div><div class="out" id="out-hrp"></div></section>
+<section class="card" aria-label="Sprint-Drag-Carry"><div class="field" id="statewrap-sdc" hidden><label for="state-sdc">Sprint-Drag-Carry: event state</label><select id="state-sdc"><option value="perf">Performed</option><option value="waived">Waived on profile</option></select></div><div class="field"><label for="sdc">Sprint-Drag-Carry (SDC), minutes:seconds</label><span class="hint" id="sdc-hint">Digits are enough: 210 reads as 2:10</span><input id="sdc" type="text" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="next" aria-describedby="sdc-err sdc-hint" aria-invalid="false"><div class="fb"><span class="echo" id="sdc-echo"></span><span class="err" id="sdc-err"></span></div></div><div class="out" id="out-sdc"></div></section>
+<section class="card" aria-label="Plank"><div class="field" id="statewrap-plk" hidden><label for="state-plk">Plank: event state</label><select id="state-plk"><option value="perf">Performed</option><option value="waived">Waived on profile</option></select></div><div class="field"><label for="plk">Plank (PLK), minutes:seconds</label><span class="hint" id="plk-hint">Digits are enough: 230 reads as 2:30</span><input id="plk" type="text" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="next" aria-describedby="plk-err plk-hint" aria-invalid="false"><div class="fb"><span class="echo" id="plk-echo"></span><span class="err" id="plk-err"></span></div></div><div class="out" id="out-plk"></div></section>
+<section class="card" aria-label="2-Mile Run"><div class="field" id="statewrap-2mr" hidden><label for="state-2mr">2-Mile Run: event state</label><select id="state-2mr"><option value="perf">Performed</option><option value="waived">Waived on profile</option><option value="alt">Alternate aerobic event</option></select></div><div class="field"><label for="2mr">2-Mile Run (2MR), minutes:seconds</label><span class="hint" id="2mr-hint">Digits are enough: 1700 reads as 17:00</span><input id="2mr" type="text" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="done" aria-describedby="2mr-err 2mr-hint" aria-invalid="false"><div class="fb"><span class="echo" id="2mr-echo"></span><span class="err" id="2mr-err"></span></div></div><span class="hint" id="temp-msg" hidden>Alternate events need a permanent profile.</span><div id="altwrap" hidden><div class="field"><label for="altevent">Alternate aerobic event</label><select id="altevent"><option value="">Select</option><option value="walk">2.5-mile walk</option><option value="bike">12 km bike</option><option value="swim">1 km swim</option><option value="row">5 km row</option></select><span class="err" id="altmsg"></span></div><div class="field"><label for="alttime">Alternate event time, minutes:seconds</label><input id="alttime" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="alttime-err alttime-hint" aria-invalid="false"><span class="hint" id="alttime-hint">m:ss, or digits only, for example 3045 for 30:45</span><span class="err" id="alttime-err"></span></div></div><div class="out" id="out-2mr"></div></section>
+</fieldset>
+<section id="results" tabindex="-1" aria-labelledby="res-h"><h3 id="res-h">Results</h3>
+<p class="disclaimer">Unofficial estimate. Your recorded score is official.</p>
+<div id="strip"></div>
+<p id="res-empty">Enter age and one event.</p>
+<div id="res-body" hidden>
+<div class="stds"><div class="std" id="res-general"></div><div class="std" id="res-combat"></div></div>
+<h4>SGT and SSG promotion points</h4><div id="res-promo"></div>
+<p class="hint">AR 600-8-19 dated 6 March 2026, Table 3-4. Only the rows for totals 305-309, 365-369, 425-429 and 485-489 are verified (checked 26 December 2026). Other totals show as unverified. Your last record test governs. Check S1 or IPPS-A before a board.</p>
+<div id="res-profile"></div>
+<p id="res-applied"></p><p class="hint" id="res-echo"></p>
+</div>
+<details><summary>Total does not match your scorecard?</summary><ul><li>Age group on test day</li><li>Sex column</li><li>Standard (general or combat)</li><li>Raw results copied correctly</li><li>Time format</li><li>Alternate event recorded as 60 or 0 points</li><li>Waived events</li><li>Scoring table version (approved 15 May 2025)</li></ul></details>
+</section>
+<details id="planner"><summary>Target planner</summary><div class="field"><label for="target">Target total, points</label><input id="target" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="target-err target-hint" aria-invalid="false"><span class="hint" id="target-hint">300 to 500. Blank uses 350 for combat, otherwise 300.</span><span class="err" id="target-err"></span></div><div id="plan-out"></div></details>
+<div class="actions"><h3>Keep or share</h3>
+<div class="row"><button type="button" class="btn" id="copy">Copy summary</button><button type="button" class="btn" id="print">Print or save PDF</button><button type="button" class="btn" id="share">Share link</button><button type="button" class="btn" id="clear">Clear all</button></div>
+<p class="hint" id="act-hint">Copy, print and share turn on after you enter your age and one event.</p>
+<div id="confirm" class="warn" hidden>Clear every field and any saved data? <button type="button" class="btn primary" id="confirm-yes">Yes, clear</button> <button type="button" class="btn" id="confirm-no">Cancel</button></div>
+<div id="copybox" hidden><label for="copytext">Summary text</label><textarea id="copytext" rows="7" readonly></textarea></div>
+<div id="sharebox" class="warn" hidden><p><strong>This link contains your scores.</strong> It stays in browser history. MOS and profile data are left out.</p><label for="sharelink">Share link</label><input id="sharelink" type="text" readonly><button type="button" class="btn" id="copylink">Copy link</button></div>
+<label class="check"><input type="checkbox" id="incprof"> Include profile details when copying or printing</label>
+<label class="check"><input type="checkbox" id="remember"> Remember on this device (age, sex, standard, MOS and results, never profile data)</label>
+<p class="hint" id="store-msg" role="status"></p>
+</div>
+</form>
+<p class="sr" id="live" aria-live="polite"></p>
+</div>
+<p class="by">Maintained by [PEN NAME] (pen name). <a class="tap" href="/about/">About</a> <a class="tap" href="/methodology/">Method</a> <a class="tap" href="/sources/">Sources</a><br><span class="hint">Scales approved 15 May 2025, effective 1 June 2025. Transcribed and checked 26 December 2026.</span></p>
+</section>
+<div class="intro"><p>It is built for Soldiers getting ready for a record test, leaders, recruits, cadets, and anyone who wants to benchmark their fitness.</p>
+<p>You may be held to one of two standards:</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 1: Standard"><table><thead>
+<tr>
+<th>Standard</th>
+<th>Minimum in each event</th>
+<th>Minimum total</th>
+<th>Scoring basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td>60 points</td>
+<td>300</td>
+<td>Age and sex</td>
+</tr>
+<tr>
+<td>Combat</td>
+<td>60 points</td>
+<td>350</td>
+<td>Age only (sex-neutral)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One event below 60 points is a fail, even if your total is high enough.</strong></p>
+<p>This site is unofficial. Your official record and current Army directives govern.</p>
+<p class="related">Related: <a href="/aft-score-chart/">AFT score chart</a><a href="/aft-standards/">AFT passing standards</a><a href="/aft-combat-standard/">Combat MOS checker</a></p>
+<p><em>Rules last verified: [LAST CHECKED DATE]</em></p></div>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#s-how-to-enter-your-results">How to enter your results</a></li><li><a href="#s-what-your-result-means">What your result means</a></li><li><a href="#s-how-the-aft-score-is-calculated">How the AFT score is calculated</a></li><li><a href="#s-general-or-combat-which-standard-applies-to-you">General or combat: which standard applies to you?</a></li><li><a href="#s-how-to-read-the-aft-score-chart">How to read the AFT score chart</a></li><li><a href="#s-profiles-promotion-and-related-tests">Profiles, promotion and related tests</a></li><li><a href="#s-plan-your-next-score">Plan your next score</a></li><li><a href="#s-how-this-calculator-is-checked">How this calculator is checked</a></li><li><a href="#s-questions-soldiers-ask">Questions Soldiers ask</a></li></ul></details>
+<article>
+<h2 id="s-how-to-enter-your-results">How to enter your results</h2>
+<ol>
+<li><strong>Age.</strong> Enter your age on test day. It decides your age group.</li>
+<li><strong>Standard or MOS.</strong> Enter your MOS or AOC, or choose General or Combat yourself.</li>
+<li><strong>Sex.</strong> This selects your scoring column under the general standard. Combat scoring is sex-neutral.</li>
+<li><strong>Event results.</strong> Enter what you actually did, not points:</li>
+</ol>
+<div class="tw" tabindex="0" role="region" aria-label="Table 1: Event"><table><thead>
+<tr>
+<th>Event</th>
+<th>Enter</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 Repetition Maximum Deadlift (MDL)</td>
+<td>Weight lifted</td>
+<td>Pounds</td>
+</tr>
+<tr>
+<td>Hand-Release Push-Up (HRP)</td>
+<td>Completed reps</td>
+<td>Whole number</td>
+</tr>
+<tr>
+<td>Sprint-Drag-Carry (SDC)</td>
+<td>Time</td>
+<td>Minutes:seconds, such as 2:30</td>
+</tr>
+<tr>
+<td>Plank (PLK)</td>
+<td>Time held</td>
+<td>Minutes:seconds</td>
+</tr>
+<tr>
+<td>2-Mile Run (2MR)</td>
+<td>Time</td>
+<td>Minutes:seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Type 2:30. We also read 2.30, 230 and 2m30s as 2 minutes 30 seconds, and show what we read.</p>
+<p>You do not need all five results to start. Each event you enter is scored on its own, and the pass verdict waits until the required events are complete.</p>
+<h3 id="s-check-this-first-if-you-have-a-profile">Check this first if you have a profile</h3>
+<p>Only a permanent profile opens the alternate aerobic events. Before you trust a result, confirm:</p>
+<ul>
+<li>Your profile is permanent, not temporary.</li>
+<li>Which events it prohibits.</li>
+<li>Which alternate event applies to you: 2.5-mile walk, 12,000 m bike, 1,000 m swim or 5,000 m row.</li>
+<li>Whether your MOS uses the combat standard, because an extra 70-point average rule then applies.</li>
+<li>Your alternate event time, entered in the calculator to check GO or NO-GO.</li>
+</ul>
+<h3 id="s-your-privacy">Your privacy</h3>
+<p>Your results are calculated in your browser. You need no account, and nothing you type into the calculator is sent to a server. Nothing is saved unless you turn on Remember on this device. A share link contains your scores. Read the <a href="/privacy/">privacy page</a>.</p><h2 id="s-what-your-result-means">What your result means</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Table 1: Result"><table><thead>
+<tr>
+<th>Result</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Points per event</td>
+<td>0 to 100 for each of the five events</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>The sum of your event points, out of 500</td>
+</tr>
+<tr>
+<td>Pass or fail</td>
+<td>Every event at 60 or more <strong>and</strong> the total for your standard. Shown for the general and combat standards side by side</td>
+</tr>
+<tr>
+<td>To-60 gap</td>
+<td>How much more weight, how many reps or how much less time lifts a failing event to 60</td>
+</tr>
+<tr>
+<td>Next-point gap</td>
+<td>The change needed to reach the next point value on the table</td>
+</tr>
+<tr>
+<td>Promotion points</td>
+<td>What the total is worth for SGT or SSG semi-centralized promotion</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the verdict in this order: failed events first, total second.</p>
+<p>A passing result here does not guarantee a passing record test. On test day, your grader decides which reps count and records your times.</p>
+<h3 id="s-what-you-need-in-each-event-to-pass">What you need in each event to pass</h3>
+<p>You need at least 60 points in all five. The weight, reps or time that earns 60 depends on your age group and scoring column, so there is no single number for every Soldier. Your to-60 gap and the <a href="/aft-score-chart/">full AFT score chart</a> show yours.</p>
+<p>The total matters too:</p>
+<ul>
+<li><strong>General:</strong> five scores of exactly 60 make 300, which meets the minimum.</li>
+<li><strong>Combat:</strong> five scores of 60 make only 300. You need 50 more points, spread across any events. That works out to an average of 70, but 70 is not a minimum for each event.</li>
+</ul>
+<h3 id="s-if-your-total-does-not-match-your-scorecard">If your total does not match your scorecard</h3>
+<p>Check these in order:</p>
+<ol>
+<li>Your age on the test date.</li>
+<li>General or combat standard.</li>
+<li>The sex column, if you are on the general standard.</li>
+<li>Time format and typing errors.</li>
+<li>A result that fell between two table rows.</li>
+</ol>
+<p>If it still differs, your graded DA Form 705-AFT and unit record come first. Raise the difference with your grader or S1, and <a href="/contact/">tell us about a possible scoring error</a>.</p>
+<h2 id="s-how-the-aft-score-is-calculated">How the AFT score is calculated</h2>
+<p>The Army Fitness Test has been the test of record since June 1, 2025. It has five events, taken in this order: deadlift, push-up, sprint-drag-carry, plank and, after a 10-minute rest, the 2-mile run.</p>
+<p>Each event is worth up to 100 points, so the maximum is 500.</p>
+<h3 id="s-the-60-point-rule">The 60-point rule</h3>
+<p>Sixty points is the floor in every event. Extra points in a strong event never cover a weak one.</p>
+<h3 id="s-general-and-combat-totals">General and combat totals</h3>
+<p>The general standard asks for 300 in total. The combat standard asks for 350. Both keep the 60-point floor.</p>
+<h3 id="s-age-groups-and-scoring-columns">Age groups and scoring columns</h3>
+<p>The official scales use ten age groups: 17 to 21, 22 to 26, 27 to 31, 32 to 36, 37 to 41, 42 to 46, 47 to 51, 52 to 56, 57 to 61, and 62 and over.</p>
+<p>Under the general standard, men and women are scored in separate columns. Under the combat standard, everyone is scored in the male and combat column. The same lift or run can therefore earn a different number of points if the column changes.</p>
+<h3 id="s-why-the-scores-move-in-steps">Why the scores move in steps</h3>
+<p>The scales are tables, not a smooth formula. A row links a result to a point value. This calculator awards the highest row you have fully reached and does not estimate points between rows. A result just short of the next row keeps the lower score.</p>
+<p>That is how we read the tables. Your official scorecard governs.</p>
+<h3 id="s-worked-example-1-general-standard-pass">Worked example 1: general standard pass</h3>
+<p>These are <strong>event points</strong>, not conversions from weights or times.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 2: Event"><table><thead>
+<tr>
+<th>Event</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MDL</td>
+<td>72</td>
+</tr>
+<tr>
+<td>HRP</td>
+<td>68</td>
+</tr>
+<tr>
+<td>SDC</td>
+<td>81</td>
+</tr>
+<tr>
+<td>PLK</td>
+<td>75</td>
+</tr>
+<tr>
+<td>2MR</td>
+<td>70</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>72 + 68 = 140</li>
+<li>140 + 81 = 221</li>
+<li>221 + 75 = 296</li>
+<li>296 + 70 = <strong>366</strong></li>
+</ul>
+<p>Every event is 60 or higher, and 366 is above 300. <strong>Pass.</strong></p>
+<h3 id="s-worked-example-2-combat-total-reached-test-failed">Worked example 2: combat total reached, test failed</h3>
+<p>Again, these are event points only.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 3: Event"><table><thead>
+<tr>
+<th>Event</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MDL</td>
+<td>90</td>
+</tr>
+<tr>
+<td>HRP</td>
+<td>82</td>
+</tr>
+<tr>
+<td>SDC</td>
+<td>59</td>
+</tr>
+<tr>
+<td>PLK</td>
+<td>88</td>
+</tr>
+<tr>
+<td>2MR</td>
+<td>76</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>90 + 82 = 172</li>
+<li>172 + 59 = 231</li>
+<li>231 + 88 = 319</li>
+<li>319 + 76 = <strong>395</strong></li>
+</ul>
+<p>The total is 45 points above 350. The sprint-drag-carry is 1 point below 60. <strong>Fail.</strong></p>
+<p><span id="which-standard"></span></p>
+<h2 id="s-general-or-combat-which-standard-applies-to-you">General or combat: which standard applies to you?</h2>
+<p>Your military occupational specialty decides it.</p>
+<p><strong>Combat standard:</strong> Soldiers in a designated combat specialty. It is age-normed and sex-neutral.</p>
+<p><strong>General standard:</strong> Soldiers in all other specialties. It is scored by age and sex. A commander cannot make the combat standard the pass requirement for a specialty that is not designated.</p>
+<p>The combat standard took effect on January 1, 2026 for the Regular Army, AGR and Reserve Component Soldiers on active duty orders over 60 days. It took effect on June 1, 2026 for the rest of the Reserve Component.</p>
+<h3 id="s-24-combat-specialties-not-21">24 combat specialties, not 21</h3>
+<p><strong>24 is the current number.</strong> Army Directive 2026-07, dated April 17, 2026, added 12D, 89D and 89E.</p>
+<p>You will still see 21 on older pages, including an answer on the Army's own AFT page when we checked it. That list predates the new directive. Where the two differ, we follow Directive 2026-07. If you hold 12D, 89D or 89E, confirm with your chain of command how and from when the standard applies to you.</p>
+<p><a href="/aft-combat-standard/">Check your MOS against the combat standard</a> or <a href="/aft-standards/">see the AFT standards in full</a>.</p>
+<h2 id="s-how-to-read-the-aft-score-chart">How to read the AFT score chart</h2>
+<p>To find your points on the official scales:</p>
+<ol>
+<li>Open the event.</li>
+<li>Find your age group.</li>
+<li>Pick your column: by sex for general, male and combat for the combat standard.</li>
+<li>Find the best row your result fully meets.</li>
+<li>Read the points for that row.</li>
+</ol>
+<p>We keep the tables off this page so the calculator stays quick to use. The <a href="/aft-score-chart/">AFT score chart by age and event</a> has them, with a link to the official Army PDF.</p>
+<h2 id="s-profiles-promotion-and-related-tests">Profiles, promotion and related tests</h2>
+<h3 id="s-permanent-profiles-and-alternate-aerobic-events">Permanent profiles and alternate aerobic events</h3>
+<p>With a permanent profile, you take every event your profile does not prohibit. An alternate aerobic event is scored GO or NO-GO and adds no points to a normal total. Your DA Form 705-AFT may record 60 points for GO, so its total can be higher. Temporary profiles do not allow alternate events.</p>
+<p>Combat specialty Soldiers on a permanent profile must also average at least 70 points across the events they can take, and pass the alternate event if one is required.</p>
+<p>For a combat specialty Soldier, a permanent profile that rules out any primary AFT event also means no Combat Field Test and an evaluation for reclassification.</p>
+<p><a href="/aft-profile-alternate-events/">Read the rules for profiles and alternate events</a>.</p>
+<h3 id="s-sgt-and-ssg-promotion-points">SGT and SSG promotion points</h3>
+<p>The AFT is worth up to 120 promotion points for semi-centralized promotion. It does not affect centralized promotions. Army Regulation 600-8-19, Table 3-4, sets the value of each score band. For example:</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 4: AFT total"><table><thead>
+<tr>
+<th>AFT total</th>
+<th>Promotion points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>305 to 309</td>
+<td>3</td>
+</tr>
+<tr>
+<td>365 to 369</td>
+<td>39</td>
+</tr>
+<tr>
+<td>425 to 429</td>
+<td>75</td>
+</tr>
+<tr>
+<td>485 to 489</td>
+<td>111</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Unverified for this total (the stated maximum is 120)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your <strong>last</strong> record test counts, even if an earlier one was higher.</p>
+<p><strong>Official sources disagree on profile credit:</strong></p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 5: Source"><table><thead>
+<tr>
+<th>Source</th>
+<th>Credit per waived event or passed alternate event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Army Directive 2025-06 (combat specialties)</td>
+<td>70 points</td>
+</tr>
+<tr>
+<td>Army Regulation 600-8-19</td>
+<td>60 points</td>
+</tr>
+</tbody>
+</table></div>
+<p>We show both and do not pick one for you. Neither figure is confirmed from current document text, and 70 is also the profile pass average, a different rule. Confirm your figure with your S1 and in IPPS-A before a promotion board.</p>
+<p><a href="/aft-promotion-points-calculator/">Work out your AFT promotion points</a>.</p>
+<h3 id="s-combat-field-test">Combat Field Test</h3>
+<p>The Combat Field Test (CFT) is a separate pass or fail test with seven events for the 24 combat specialties. It awards no points and does not replace the AFT.</p>
+<p>Its time limit needs care:</p>
+<ul>
+<li><strong>Army web material:</strong> 30 minutes or less.</li>
+<li><strong>Army Directive 2026-07:</strong> the Deputy Chief of Staff, G-3/5/7 will publish the time standard.</li>
+</ul>
+<p>We have not seen that separate publication. Check current unit guidance. The directive also set a one-year implementation period before full implementation, which points to April 2027.</p>
+<h3 id="s-body-composition-waist-to-height-ratio">Body composition: waist-to-height ratio</h3>
+<p>Army Directive 2026-13 made a waist-to-height ratio below 0.55 the body composition standard. No AFT score exempts you. The earlier exemption for high scores has been rescinded.</p>
+<h3 id="s-is-the-aft-the-same-as-the-acft">Is the AFT the same as the ACFT?</h3>
+<p>No. The ACFT had six events and a 600-point maximum. The AFT has five events and a 500-point maximum, without the standing power throw. We have found no official conversion between the two, so do not treat an old ACFT total as an AFT score.</p>
+<h3 id="s-what-changed-in-2026">What changed in 2026</h3>
+<ul>
+<li>The combat standard came into force in January and June, by component.</li>
+<li>April: 24 combat specialties and the new Combat Field Test.</li>
+<li>April: evaluation reports are to show AFT pass or fail and the actual points.</li>
+<li>July: waist-to-height ratio replaced the earlier body composition method, with no AFT exemption.</li>
+</ul>
+<h2 id="s-plan-your-next-score">Plan your next score</h2>
+<p>Start with any event under 60. Nothing else changes your verdict until it is fixed.</p>
+<p>Next, look at your total:</p>
+<ol>
+<li>Set a target, such as 350 or your next promotion band.</li>
+<li>Compare the next-point gaps across events.</li>
+<li>Pick one or two events where progress is realistic for you.</li>
+<li>Retest yourself and update the plan.</li>
+</ol>
+<p>A weaker event is simply useful information. It shows where your training time can go. Build up gradually, and speak with a medical provider about pain, injury or health concerns. This is general information, not medical advice or an official training plan.</p>
+<h3 id="s-record-test-timing">Record test timing</h3>
+<p>Regular Army Soldiers on the general standard take two record AFTs per calendar year, at least four months apart.</p>
+<p>Combat specialties follow Directive 2026-07. In the Regular Army, AGR, or on orders of 365 days or more, that means one AFT and one CFT a year, at least four months apart. Other Reserve Component combat Soldiers alternate the two by calendar year, at least eight months apart.</p>
+<p>After a failed record AFT, the Army's AFT page gives these retest windows:</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 6: Status"><table><thead>
+<tr>
+<th>Status</th>
+<th>Retest within</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active duty, AGR and Reserve on 60-day orders</td>
+<td>90 days</td>
+</tr>
+<tr>
+<td>National Guard and Reserve</td>
+<td>180 days</td>
+</tr>
+</tbody>
+</table></div>
+<p>A record failure can carry career consequences. <a href="/aft-test-rules/">Review the AFT test rules</a> and speak with your leader early.</p>
+<h2 id="s-how-this-calculator-is-checked">How this calculator is checked</h2>
+<p><strong>Maintained by [PEN NAME].</strong> [PEN NAME] is a pen name. We claim no military service, fitness certification or personnel qualification for this author, and no expert has reviewed this page. Please judge the calculator by its sources and tests.</p>
+<p><strong>Method.</strong> The calculator looks up each result in the official scoring scales, applies the 60-point floor and checks your total against your standard. The tables were transcribed from the official PDF and every cell was checked by script. See the <a href="/methodology/">scoring method</a>.</p>
+<p><strong>Sources.</strong> We work from the <a rel="noopener noreferrer" href="https://www.army.mil/aft/">Army Fitness Test page</a>, Army Directives 2025-06, 2026-07 and 2026-13, ATP 7-22.01, AR 350-1 and AR 600-8-19. The <a href="/sources/">source register</a> shows what each one supports and where they disagree.</p>
+<p><strong>Corrections.</strong> If we find an error, we fix it and record it in the <a href="/changelog/">change log</a>. You can <a href="/contact/">report a problem</a>.</p>
+<p><strong>Privacy.</strong> Calculator entries stay in your browser. No account is needed.</p>
+<p><strong>Independence.</strong> This is an unofficial site. It is not affiliated with or endorsed by the U.S. Army or the Department of Defense, and it uses no Army logos or insignia. Current directives and your official record govern.</p>
+<p><a href="/about/">About this site and its author</a></p>
+<p>Published: [PUBLISH DATE] | Rules last verified: [LAST CHECKED DATE]</p>
+<h2 id="s-questions-soldiers-ask">Questions Soldiers ask</h2>
+<h3 id="s-i-scored-over-300-with-one-event-at-59-did-i-pass">I scored over 300 with one event at 59. Did I pass?</h3>
+<p>No. That one event fails the test. Raise it to at least 60.</p>
+<h3 id="s-do-i-need-70-points-in-every-event-for-the-combat-standard">Do I need 70 points in every event for the combat standard?</h3>
+<p>No. You need 60 in each and 350 in total. The 70-point average is an added rule for combat Soldiers on a permanent profile.</p>
+<h3 id="s-i-am-a-woman-in-a-combat-specialty-why-did-my-points-change">I am a woman in a combat specialty. Why did my points change?</h3>
+<p>Combat scoring is sex-neutral. Your results are read from the male and combat column, not the female general column.</p>
+<h3 id="s-my-mos-is-not-on-an-older-list-of-21-am-i-in-the-clear">My MOS is not on an older list of 21. Am I in the clear?</h3>
+<p>Not necessarily. 12D, 89D and 89E were added in April 2026. Use the current list of 24.</p>
+<h3 id="s-which-result-should-i-trust-this-page-or-my-scorecard">Which result should I trust, this page or my scorecard?</h3>
+<p>Your official scorecard and record. Use this calculator to prepare and to spot entries worth questioning.</p>
+<h3 id="s-can-i-enter-old-acft-results">Can I enter old ACFT results?</h3>
+<p>Your raw results for events that exist in both tests can be checked against AFT scoring. That is a fresh estimate, not an official conversion, and it cannot change a past record.</p>
+<h3 id="s-is-this-the-official-army-calculator">Is this the official Army calculator?</h3>
+<p>No. It is an independent tool that cites official documents.</p>
+<h3 id="s-are-my-scores-saved">Are my scores saved?</h3>
+<p>Calculator entries are not sent to our server. Nothing is saved unless you turn on Remember on this device. A share link contains your scores, and you decide who sees it or a printout.</p>
+</article>
+</main>
+<a id="bar" href="#results"><span id="bar-text">Enter age and one event</span><span class="go">Results</span></a>
+<div id="sheet"></div>
+<footer class="foot"><div class="wrap"><nav aria-label="Trust pages"><ul><li><a href="/about/">About</a></li><li><a href="/methodology/">Methodology</a></li><li><a href="/sources/">Sources</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></nav><p>Independent and unofficial. Not affiliated with or endorsed by the U.S. Army or the Department of Defense. Current directives and your official record govern.</p><p>No ads and no affiliate links.</p></div></footer>
+</body>
+</html>

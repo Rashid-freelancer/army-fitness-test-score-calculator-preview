@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How Our AFT Calculator Works: Method and Tests</title>
+<meta name="description" content="How this unofficial AFT calculator reads the official scoring scales, applies the pass rules, handles profiles, and how it was tested.">
+<link rel="canonical" href="https://example.com/methodology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AFT Score Calculator">
+<meta property="og:title" content="How the AFT calculator works">
+<meta property="og:description" content="How this unofficial AFT calculator reads the official scoring scales, applies the pass rules, handles profiles, and how it was tested.">
+<meta property="og:url" content="https://example.com/methodology/">
+<meta property="og:image" content="https://example.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unofficial AFT score calculator: 60 points per event, 300 general or 350 combat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the AFT calculator works">
+<meta name="twitter:description" content="How this unofficial AFT calculator reads the official scoring scales, applies the pass rules, handles profiles, and how it was tested.">
+<meta name="twitter:image" content="https://example.com/assets/og.png">
+<meta name="theme-color" content="#12212f">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/v/site.612ffcd3.css">
+<script src="/assets/v/share.9d01c6da.js" defer></script>
+<noscript><link rel="stylesheet" href="/assets/v/noscript.0ec4ee48.css"></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://example.com/methodology/#page", "url": "https://example.com/methodology/", "name": "How the AFT calculator works", "description": "How this unofficial AFT calculator reads the official scoring scales, applies the pass rules, handles profiles, and how it was tested.", "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "@id": "https://example.com/#website", "name": "AFT Score Calculator", "url": "https://example.com/"}, "author": {"@type": "Person", "name": "[PEN NAME]", "description": "Pen name", "url": "https://example.com/about/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/"}, {"@type": "ListItem", "position": 2, "name": "How the AFT calculator works", "item": "https://example.com/methodology/"}]}]}</script>
+<meta name="robots" content="noindex,nofollow,noarchive"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M7 17l6 6 12-14" fill="none" stroke="#12212f" stroke-width="4"/></svg><span>AFT Score Calculator</span><small>Unofficial</small></a><details class="menu"><summary>Menu</summary><nav class="nav" aria-label="Menu"><ul><li><a href="/">Calculator</a></li><li><a href="/aft-score-chart/">Score chart</a></li><li><a href="/aft-standards/">Standards</a></li><li><a href="/aft-combat-standard/">Combat MOS</a></li><li><a href="/aft-promotion-points-calculator/">Promotion</a></li><li><a href="/aft-profile-alternate-events/">Profile</a></li><li><a href="/aft-test-rules/">Test rules</a></li></ul></nav></details><nav class="nav nav-wide" aria-label="Main"><ul><li><a href="/">Calculator</a></li><li><a href="/aft-score-chart/">Score chart</a></li><li><a href="/aft-standards/">Standards</a></li><li><a href="/aft-combat-standard/">Combat MOS</a></li><li><a href="/aft-promotion-points-calculator/">Promotion</a></li><li><a href="/aft-profile-alternate-events/">Profile</a></li><li><a href="/aft-test-rules/">Test rules</a></li></ul></nav></div></header>
+<main id="main"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">How the AFT calculator works</li></ol></nav>
+<article><h1>How the AFT calculator works</h1>
+<p class="byline">By [PEN NAME] (pen name) | Published [PUBLISH DATE] | Last checked [LAST CHECKED DATE]</p>
+
+<p>The <a href="/">AFT score calculator</a> looks up each result in the official scoring scales, applies the 60-point floor and checks the total against your standard. This page sets out every step, so you can check our work by hand.</p>
+<p>It is an unofficial tool. Your grader and your official record decide what counts.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#s-where-the-numbers-come-from">Where the numbers come from</a></li><li><a href="#s-age-group-and-column">Age group and column</a></li><li><a href="#s-the-lookup-rule">The lookup rule</a></li><li><a href="#s-entering-results">Entering results</a></li><li><a href="#s-totals-and-verdicts">Totals and verdicts</a></li><li><a href="#s-worked-examples">Worked examples</a></li><li><a href="#s-profile-results">Profile results</a></li><li><a href="#s-promotion-points">Promotion points</a></li><li><a href="#s-target-planner">Target planner</a></li><li><a href="#s-saving-and-sharing">Saving and sharing</a></li><li><a href="#s-when-something-goes-wrong">When something goes wrong</a></li><li><a href="#s-what-the-calculator-does-not-do">What the calculator does not do</a></li><li><a href="#s-checking-a-result-yourself">Checking a result yourself</a></li><li><a href="#s-how-it-was-tested">How it was tested</a></li></ul></details><h2 id="s-where-the-numbers-come-from">Where the numbers come from</h2>
+<p>All event scores come from the <a rel="noopener noreferrer" href="https://www.army.mil/e2/downloads/rv7/aft/AFT_Scoring_Scales_250601.pdf">official AFT scoring scales</a>, approved May 15, 2025 and effective June 1, 2025. The file we transcribed has this SHA-256 fingerprint:</p>
+<p><code>572ee5afe149add73e951c404ee2f120cd98a2746b2888746a6012009a7c366d</code></p>
+<p>If the file at that link changes, the fingerprint will no longer match, and our data needs a new check.</p>
+<h2 id="s-age-group-and-column">Age group and column</h2>
+<p>Your age on test day selects one of ten groups: 17-21, 22-26, 27-31, 32-36, 37-41, 42-46, 47-51, 52-56, 57-61, and 62 and over. The scales label the last one "Over 62". We treat it as starting at 62.</p>
+<p>The column depends on the standard:</p>
+<ul>
+<li><strong>General standard:</strong> men use the male and combat column, women use the female column.</li>
+<li><strong>Combat standard:</strong> everyone uses the male and combat column.</li>
+</ul>
+<p>That is why a woman in a combat specialty sees two sets of points.</p>
+<h2 id="s-the-lookup-rule">The lookup rule</h2>
+<p>The tables work in steps. We award the highest row your result fully meets.</p>
+<ul>
+<li>Deadlift, push-ups and plank: your result must be at or above the row.</li>
+<li>Sprint-Drag-Carry and Two-Mile Run: your time must be at or under the row.</li>
+<li>A dash in a cell means that point value has no threshold there. We skip it.</li>
+<li>Where several rows share one threshold, you get the highest of them.</li>
+<li>A result that meets no row scores 0.</li>
+</ul>
+<p>We never estimate between rows. We never round or clamp what you typed. A run one second slower than a row earns the row below.</p>
+<h2 id="s-entering-results">Entering results</h2>
+<p>Times can be typed as 2:30, 2.30, 230 or 2m30s. Each is read as 2 minutes 30 seconds and shown back to you. An unclear entry such as 2.5 is rejected. So is anything with 60 or more in the seconds. These input formats are site behaviour, not Army rules.</p>
+<h2 id="s-totals-and-verdicts">Totals and verdicts</h2>
+<p>The calculator shows the general and combat verdicts side by side.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 1: Status"><table><thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PASS</td>
+<td>Every event at 60 or more, and the total reaches 300 (general) or 350 (combat)</td>
+</tr>
+<tr>
+<td>FAIL</td>
+<td>An event is below 60, or the total can no longer be reached</td>
+</tr>
+<tr>
+<td>NOT COMPLETE</td>
+<td>Events are missing and a pass is still possible</td>
+</tr>
+<tr>
+<td>CANNOT DETERMINE</td>
+<td>A verified rule is not available for your case</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can enter one event at a time. The subtotal is labelled as a subtotal and missing events are named.</p>
+<h2 id="s-worked-examples">Worked examples</h2>
+<h3 id="s-event-points-a-pass">Event points: a pass</h3>
+<p>72 + 68 + 81 + 75 + 70 = <strong>366</strong>. Every event is at least 60, so this passes both totals.</p>
+<h3 id="s-event-points-a-high-total-that-fails">Event points: a high total that fails</h3>
+<p>90 + 82 + 59 + 88 + 76 = <strong>395</strong>. One event is at 59, so it fails both standards.</p>
+<h3 id="s-raw-results-the-sample-data">Raw results: the sample data</h3>
+<p>Age 25, male. These are the results behind the sample button.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 2: Event"><table><thead>
+<tr>
+<th>Event</th>
+<th>Result</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MDL</td>
+<td>200 lb</td>
+<td>71</td>
+</tr>
+<tr>
+<td>HRP</td>
+<td>30 reps</td>
+<td>74</td>
+</tr>
+<tr>
+<td>SDC</td>
+<td>2:10</td>
+<td>67</td>
+</tr>
+<tr>
+<td>PLK</td>
+<td>2:30</td>
+<td>80</td>
+</tr>
+<tr>
+<td>2MR</td>
+<td>17:00</td>
+<td>81</td>
+</tr>
+</tbody>
+</table></div>
+<p>71 + 74 + 67 + 80 + 81 = <strong>373</strong>.</p>
+<h3 id="s-one-second-at-the-combat-line">One second at the combat line</h3>
+<p>Age 24, male: 220 lb, 26 push-ups, 2:05 sprint-drag-carry, 1:58 plank and a 19:08 run give 75 + 70 + 70 + 70 + 64 = <strong>349</strong>. A 19:07 run earns 65, and the total becomes <strong>350</strong>.</p>
+<h2 id="s-profile-results">Profile results</h2>
+<p>With a permanent profile, the total covers performed events only, shown as "X of Y performed". The alternate aerobic event replaces the Two-Mile Run and is marked GO or NO-GO against the official time. Temporary profiles cannot select it.</p>
+<p>For combat specialties, each performed event needs 60 and the average needs 70. For the general standard, meeting every minimum shows CANNOT DETERMINE with the text "Meets event minimums (profile). Confirm with your unit", because we have not verified a total rule. The full logic is on the <a href="/aft-profile-alternate-events/">profile and alternate events page</a>.</p>
+<h2 id="s-promotion-points">Promotion points</h2>
+<p>Only Table 3-4 rows we have verified are shown: 305-309, 365-369, 425-429 and 485-489. Other totals show as unverified. No formula fills the gaps. A failing result shows no promotion figure. A combat result from 300 to 349 that passes the general total carries a warning that its treatment is unverified. Profile results show the 60-point and 70-point credit readings where they apply. See <a href="/aft-promotion-points-calculator/">promotion points</a>.</p>
+<h2 id="s-target-planner">Target planner</h2>
+<p>The planner works only for complete tests with no profile. It first raises any event under 60, then keeps raising your lowest event to its next score until the target is met. It shows one possible route. It does not claim to be the easiest or best training plan.</p>
+<h2 id="s-saving-and-sharing">Saving and sharing</h2>
+<p>Calculation happens in your browser. "Remember on this device" is off unless you turn it on, and it never stores profile data. A share link carries age, sex, standard and results after the # sign. Details are in the <a href="/privacy/">privacy policy</a>.</p>
+<h2 id="s-when-something-goes-wrong">When something goes wrong</h2>
+<p>The scoring data is stored inside the page with a count and a sum that are checked on load. If they do not match, the calculator shows no points and links the official scales instead. With JavaScript turned off, it says so and links the same PDF. Once the page has loaded, scoring works without a connection.</p>
+<h2 id="s-what-the-calculator-does-not-do">What the calculator does not do</h2>
+<p>It does not judge whether a repetition was correct, record an official score, decide your eligibility for anything, or convert ACFT totals. It also leaves body composition out of the score, because the waist-to-height standard is separate from the AFT.</p>
+<h2 id="s-checking-a-result-yourself">Checking a result yourself</h2>
+<ol>
+<li>Open the official scales PDF and find the event.</li>
+<li>Find your age group, then your column.</li>
+<li>Move to the best row your result fully meets.</li>
+<li>Add the five point values.</li>
+<li>Check each against 60, then check the total.</li>
+</ol>
+<p>Your answer should match the tool. If it does not, send us both numbers.</p>
+<h2 id="s-how-it-was-tested">How it was tested</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Table 3: Check"><table><thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two independent extraction methods of the official PDF compared</td>
+<td>Matched, no differences</td>
+</tr>
+<tr>
+<td>Event score cells checked by script</td>
+<td>6,614 passed</td>
+</tr>
+<tr>
+<td>Alternate event times checked by script</td>
+<td>80 passed</td>
+</tr>
+<tr>
+<td>Score chart page compared with the data file and the second extraction</td>
+<td>7,340 table cells, no differences</td>
+</tr>
+<tr>
+<td>By-eye check</td>
+<td>The 100, 60 and lowest rows, and the rows next to 60, in all 100 columns</td>
+</tr>
+<tr>
+<td>Calculator logic tests</td>
+<td>30 of 31 passed</td>
+</tr>
+<tr>
+<td>Homepage calculator browser tests (Chromium)</td>
+<td>54 of 54 passed</td>
+</tr>
+<tr>
+<td>Page tool and layout browser tests (Chromium)</td>
+<td>126 of 126 passed</td>
+</tr>
+<tr>
+<td>Usability and layout tests added for the redesign (Chromium)</td>
+<td>66 of 66 passed</td>
+</tr>
+<tr>
+<td>Search, crawler and structured data checks (files, plus JavaScript off in Chromium)</td>
+<td>19 of 19 passed</td>
+</tr>
+<tr>
+<td>Speed, security, input and saved data tests (Chromium)</td>
+<td>56 of 56 passed</td>
+</tr>
+<tr>
+<td>Server configuration checks on local nginx and Apache</td>
+<td>36 of 36 passed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The one failed logic test is deliberate. It expects promotion values for totals of 500 and 304. We could not verify them, so the tool does not show them.</p>
+<p><strong>Not tested yet:</strong> real iPhone and Android phones, Safari, Firefox and screen readers. Not every cell was compared by eye, and the two extractions were done by software, not by two people.</p>
+<p>If you find a score that differs from the official scales, <a href="/contact/">report it</a>. Sources are listed in the <a href="/sources/">sources register</a>.</p></article>
+<p class="share"><button type="button" class="btn" id="share-page" disabled>Copy link to this page</button> <span id="share-msg" role="status"></span></p></main>
+<footer class="foot"><div class="wrap"><nav aria-label="Trust pages"><ul><li><a href="/about/">About</a></li><li><a href="/methodology/" aria-current="page">Methodology</a></li><li><a href="/sources/">Sources</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></nav><p>Independent and unofficial. Not affiliated with or endorsed by the U.S. Army or the Department of Defense. Current directives and your official record govern.</p><p>No ads and no affiliate links.</p></div></footer>
+</body>
+</html>
