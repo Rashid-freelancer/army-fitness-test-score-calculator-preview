@@ -1,3 +1,3 @@
-# Army Fitness preview v5 design redo (checking only)
+# Army Fitness preview v6 keyword integration (checking only)
 
 Noindex, robots-blocked, empty sitemap, placeholders remain. Not launched.
